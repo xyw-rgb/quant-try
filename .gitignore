@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+config/local.yaml
+data/store/
+live/logs/
+live/signals.csv
+report/output/
+config/local.yaml
+project/

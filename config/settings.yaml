@@ -1,0 +1,32 @@
+data_source: tushare   # 数据源（设计文档 5.8）；eastmoney 降级为备胎，sina 仅供观察
+
+universe:            # 阶段 1 标的池（代码必须加引号，否则 YAML 会解析成整数）
+  "510300": 沪深300ETF
+  "510500": 中证500ETF
+  "159915": 创业板ETF
+  "588000": 科创50ETF
+  "510880": 红利ETF
+  "518880": 黄金ETF
+  "513100": 纳指ETF
+  "513330": 恒生互联网ETF
+  "511010": 国债ETF
+  "159985": 豆粕ETF
+
+strategy:
+  factor: momentum
+  lookback: 25        # 动量窗口（交易日）
+  top_n: 1
+  hold_buffer: 3      # 卖出阈值：跌出前3才换（语义见设计文档 5.4）
+  abs_momentum_filter: true   # 动量为负则空仓
+
+# 已核实的合理停牌白名单（每条必须有据可查，附原因）
+known_halts:
+  "513100": ["2022-01-13"]   # 份额拆分停牌一天（国泰基金公告，1:5 拆分）
+
+backtest:
+  start: "2020-01-01"
+  initial_cash: 100000
+  commission: 0.0001  # 万1
+  slippage: 0.001     # 单边千1
+
+benchmark: "510300"
